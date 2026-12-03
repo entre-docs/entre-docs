@@ -57,6 +57,8 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
                 { text: 'Encapsulamiento', link: '/java/encapsulamiento' },
                 { text: 'Abstracción', link: '/java/abstraccion' },
                 { text: 'Herencia e Interface', link: '/java/herencia_interface' },
+                { text: 'Inmutabilidad de Clases', link: '/java/inmutabilidad_clases' },
+                { text: 'Herencia vs Composición', link: '/java/herencia_vs_composicion'},
                 { text: 'Polimorfismo', link: '/java/polimorfismo' },
             ]
         },
