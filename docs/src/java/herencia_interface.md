@@ -2,13 +2,179 @@
 outline: deep
 ---
 
-# Herencia
+# Herencia e Interface
 
-La herencia es uno de los principios fundamentales de la Programación Orientada a Objetos (POO) y en Java permite crear nuevas clases a partir de clases existentes. Esto ayuda a **reutilizar código** y a crear jerarquías de clases, lo que hace que el código sea más modular y fácil de mantener.
+## Herencia
 
-La herencia en Java se logra utilizando la palabra clave **extends**, y permite que una clase (subclase) herede atributos y métodos de otra clase (superclase). La subclase puede modificar (sobrescribir) los métodos heredados, o puede añadir nuevos métodos y atributos propios.
+Permite crear clases a partir de otras existentes, reutilizando sus atributos y métodos.
 
-## Superclase y Subclase
+Se utiliza la palabra clave `extends`.
+
+* `Superclase`: clase de la que se heredan atributos y métodos.
+* `Subclase`: clase que hereda y puede agregar o sobrescribir funcionalidades.
+
+::: code-group
+``` java [Animal.java]
+class Animal {
+    String nombre;
+
+    public Animal(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void comer() {
+        System.out.println(nombre + " está comiendo.");
+    }
+}
+```
+``` java [Perro.java]
+class Perro extends Animal {
+
+    public Perro(String nombre) {
+        super(nombre);
+    }
+
+    @Override
+    public void comer() {
+        System.out.println(nombre + " está comiendo croquetas.");
+    }
+
+    public void ladrar() {
+        System.out.println(nombre + " está ladrando.");
+    }
+}
+```
+``` java [Main.java]
+public class Main {
+    public static void main(String[] args) {
+
+        Perro perro = new Perro("Rex");
+
+        perro.comer();
+        perro.ladrar();
+    }
+}
+```
+:::
+
+::: info Conceptos Importantes
+* extends: permite heredar de una clase.
+* super(): llama al constructor de la superclase.
+* @Override: indica que se está sobrescribiendo un método heredado.
+:::
+
+
+## Interface
+
+Una interfaz define un contrato que establece qué métodos debe implementar una clase.
+
+Se declara con `interface` y se utiliza `implements` para implementarla.
+
+
+::: code-group
+``` java [Vehicle.java]
+interface Vehicle {
+    void start();
+    void stop();
+}
+```
+``` java [Car.java]
+class Car implements Vehicle {
+
+    @Override
+    public void start() {
+        System.out.println("El automóvil ha arrancado.");
+    }
+
+    @Override
+    public void stop() {
+        System.out.println("El automóvil se ha detenido.");
+    }
+}
+```
+``` java [Main.java]
+public class Main {
+    public static void main(String[] args) {
+
+        Vehicle myCar = new Car();
+
+        myCar.start();
+        myCar.stop();
+    }
+}
+```
+:::
+
+
+::: info Conceptos importantes
+
+* interface: declara una interfaz.
+
+* implements: permite que una clase implemente una interfaz.
+
+* Una clase puede implementar varias interfaces.
+
+* Una interfaz puede ser implementada por diferentes clases.
+
+* Sus métodos abstractos deben implementarse, salvo que la clase sea abstracta.
+:::
+
+### Constantes en Interfaces
+
+Las interfaces pueden declarar constantes. Por defecto, sus atributos son `public static final`, por lo que deben inicializarse y no pueden modificarse.
+
+
+::: code-group
+```java [interface]
+interface Figura {
+    double PI = 3.14159;
+
+    // Métodos abstractos
+    double calcularArea();
+    double calcularPerimetro();
+}
+```
+
+```java [class Circulo]
+class Circulo implements Figura {
+    private double radio;
+
+    public Circulo(double radio) {
+        this.radio = radio;
+    }
+
+    @Override
+    public double calcularArea() {
+        return PI * radio * radio;
+    }
+
+    @Override
+    public double calcularPerimetro() {
+        return 2 * PI * radio;
+    }
+}
+```
+
+```java [main]
+public class Main {
+    public static void main(String[] args) {
+        Circulo circulo = new Circulo(5); // radio 5
+        System.out.println("Área: " + circulo.calcularArea());
+        System.out.println("Perímetro: " + circulo.calcularPerimetro());
+    }
+}
+```
+::: 
+
+
+<!-- 
+## Herencia
+
+La herencia en Java permite crear nuevas clases a partir de clases existentes. Esto ayuda a **reutilizar código** y a crear jerarquías de clases, lo que hace que el código sea más modular y fácil de mantener.
+
+Se logra utilizando la palabra clave `extends`, y permite que una subclase herede atributos y métodos de otra superclase. La subclase puede modificar (sobrescribir) los métodos heredados, o puede añadir nuevos métodos y atributos propios.
+
+### Superclase y Subclase
 
 * Superclase: Es la clase que se hereda. Contiene los atributos y métodos comunes que serán utilizados por las subclases.
 
@@ -123,7 +289,6 @@ Las interfaces también pueden tener constantes (valores final y static). La cla
 
 ::: code-group
 ```java [animal.interface]
-// Definición de una interfaz
 interface Animal {
     void makeSound(); // Método abstracto
     void eat();       // Otro método abstracto
@@ -131,7 +296,6 @@ interface Animal {
 ```
 
 ```java [dog.class]
-// Implementación de la interfaz en una clase
 class Dog implements Animal {
     @Override
     public void makeSound() {
@@ -160,7 +324,6 @@ public class Main {
 
 ::: code-group
 ```java [interface Vehicle]
-// Definición de la interfaz
 interface Vehicle {
     void start(); // Método abstracto
     void stop();  // Otro método abstracto
@@ -168,7 +331,6 @@ interface Vehicle {
 ```
 
 ```java [class Car]
-// Implementación de la interfaz en una clase Car
 class Car implements Vehicle {
     @Override
     public void start() {
@@ -183,7 +345,6 @@ class Car implements Vehicle {
 ```
 
 ```java [class Bicycle]
-// Implementación de la interfaz en una clase Bicycle
 class Bicycle implements Vehicle {
     @Override
     public void start() {
@@ -228,7 +389,6 @@ interface Figura {
 ```
 
 ```java [class Circulo]
-// Clase que implementa la interfaz Figura
 class Circulo implements Figura {
     private double radio;
 
@@ -260,4 +420,5 @@ public class Main {
     }
 }
 ```
-:::
+::: 
+-->

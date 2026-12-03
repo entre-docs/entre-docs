@@ -47,7 +47,7 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
                 { text: 'Atributo de Instancia vs Atributo static', link: '/java/atributo_instancia_vs_atributo_static' },
                 { text: 'Bloque static', link: '/java/bloque_static' },
                 { text: 'Método Main', link: '/java/metodo_main' },
-                { text: 'Dependencia entre clases', link: '/java/dependencia_entre_clases' }, 
+                { text: 'Dependencia entre clases', link: '/java/dependencia_entre_clases' },
             ]
         },
         {
@@ -57,9 +57,9 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
                 { text: 'Encapsulamiento', link: '/java/encapsulamiento' },
                 { text: 'Abstracción', link: '/java/abstraccion' },
                 { text: 'Herencia e Interface', link: '/java/herencia_interface' },
-                { text: 'Inmutabilidad de Clases', link: '/java/inmutabilidad_clases' },
-                { text: 'Herencia vs Composición', link: '/java/herencia_vs_composicion'},
+                { text: 'Herencia vs. Composición', link: '/java/herencia_vs_composicion' },
                 { text: 'Polimorfismo', link: '/java/polimorfismo' },
+                { text: 'Inmutabilidad de Clases', link: '/java/inmutabilidad_clases' },
             ]
         },
         {
