@@ -60,6 +60,8 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
                 { text: 'Herencia vs. Composición', link: '/java/herencia_vs_composicion' },
                 { text: 'Polimorfismo', link: '/java/polimorfismo' },
                 { text: 'Inmutabilidad de Clases', link: '/java/inmutabilidad_clases' },
+                { text: 'Clases abstractas, anónimas e Interfaces', link: '/java/clases_abstractas_interfaces' },
+                { text: 'Enum', link: '/java/enum' },
             ]
         },
         {

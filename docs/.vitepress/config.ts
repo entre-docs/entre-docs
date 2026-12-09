@@ -1,4 +1,5 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 import {
     sidebarDocker, sidebarAngular, sidebarOracle, sidebarPostgresql, sidebarGit, sidebarJava,
     sidebarReact, sidebarNode, sidebarJavascript, sidebarTypescript, sidebarPython, sidebarNext,
@@ -14,13 +15,16 @@ import { sidebarHTML } from './routes/sidebars/html';
 import { sidebarKubernetes } from './routes/sidebars/kubernetes';
 
 
-export default defineConfig({
+export default withMermaid(defineConfig({
 
     // Source Dir
     srcDir: './src',
 
     // Pagefind se genera después del build, no existe en tiempo de compilación
     vite: {
+        optimizeDeps: {
+            include: ['mermaid', 'fastdom']
+        },
         plugins: [
             {
                 // En docs:dev sirve un stub vacío para que no falle la resolución
@@ -110,7 +114,4 @@ export async function search() { return { results: [] } }`
         // }
     }
 
-})
-
-
-
+}))
