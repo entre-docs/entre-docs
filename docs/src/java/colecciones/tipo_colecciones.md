@@ -35,9 +35,10 @@ public class Main {
 
 ### add
 
-Agrega un elemento al final del ArrayList.
+Agrega un elemento al final del ArrayList. Con un índice, lo inserta en esa posición y desplaza los demás.
 
 ```java
+nombres.add("Pedro"); // Agrega "Pedro" al final
 nombres.add(1, "Ana"); // Agrega "Ana" en la posición 1
 System.out.println(nombres); // Output: [Juan, Ana, María, Pedro]
 ```
@@ -79,7 +80,17 @@ Elimina la primera ocurrencia del valor especificado o del elemento en el subí
 ```java
 nombres.remove(1); // Elimina "Ana"
 nombres.remove("Pedro"); // Elimina "Pedro"
-System.out.println(nombres); // Output: [Juan, Mario]
+System.out.println(nombres); // Output: [Juan, María]
+```
+
+### set
+
+Reemplaza el elemento en el índice especificado y devuelve el valor anterior.
+
+```java
+String anterior = nombres.set(0, "Marcelo");
+System.out.println(anterior); // Output: Juan
+System.out.println(nombres);  // Output: [Marcelo, María]
 ```
 
 ### size
@@ -119,6 +130,92 @@ public class Main {
 }
 ```
 
+
+### LinkedList
+
+Es una lista donde cada elemento (nodo) guarda una referencia al anterior y al siguiente. Permite insertar y eliminar en los extremos de forma rápida, y además de `List` implementa `Deque`.
+
+```mermaid
+flowchart LR
+    A["Londres"] <--> B["Santiago"] <--> C["Paris"] <--> D["Berlin"]
+```
+
+**Ejemplo:** una lista de ciudades con los métodos de `List` y los propios de `LinkedList`.
+
+```java
+import java.util.LinkedList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> ciudades = new LinkedList<>();
+
+        // Métodos comunes de List
+        ciudades.add("Santiago");
+        ciudades.add("Paris");
+        ciudades.add("New York");
+
+        // addFirst y addLast no existen en List: se necesita casting
+        ((LinkedList<String>) ciudades).addFirst("Londres");
+        ((LinkedList<String>) ciudades).addLast("Berlin");
+
+        System.out.println(ciudades.get(2)); // Imprime: Paris
+        System.out.println(ciudades);        // Imprime: [Londres, Santiago, Paris, New York, Berlin]
+
+        System.out.println(ciudades.set(2, "Madrid")); // Imprime: Paris (valor anterior)
+        System.out.println(ciudades.remove("Paris"));  // Imprime: false (ya fue reemplazado)
+
+        // Elimina el primero y el último
+        ((LinkedList<String>) ciudades).removeFirst();
+        ((LinkedList<String>) ciudades).removeLast();
+
+        for (String ciudad : ciudades) {
+            System.out.println("- " + ciudad);
+        }
+    }
+}
+```
+
+**Salida esperada:**
+
+```log
+Paris
+[Londres, Santiago, Paris, New York, Berlin]
+Paris
+false
+- Santiago
+- Madrid
+- New York
+```
+
+### Métodos propios de LinkedList
+
+* **addFirst(e)**: agrega al principio.
+* **addLast(e)**: agrega al final.
+* **removeFirst()**: elimina y devuelve el primer elemento.
+* **removeLast()**: elimina y devuelve el último elemento.
+
+Estos métodos no están en la interfaz `List`. Si la variable se declara como `List`, hay que hacer casting a `LinkedList` para usarlos (ver [Casting](/java/polimorfismo#casting-conversion-de-tipo)). Declarar la variable como `LinkedList<String>` evita el casting.
+
+::: warning Cuidado
+`remove(Object)` devuelve `false` si el elemento no está en la lista. En el ejemplo, `set(2, "Madrid")` ya reemplazó `"Paris"`, por lo que `remove("Paris")` no encuentra nada.
+:::
+
+### ArrayList vs LinkedList
+
+| | ArrayList | LinkedList |
+|---|---|---|
+| Estructura interna | Arreglo dinámico | Nodos enlazados |
+| Acceso por índice (`get`) | Rápido | Lento (recorre los nodos) |
+| Insertar/eliminar al inicio o al medio | Lento (desplaza elementos) | Rápido (cambia referencias) |
+| Métodos extra | No | `addFirst`, `addLast`, `removeFirst`, `removeLast` |
+| Uso habitual | Leer mucho por posición | Insertar y eliminar con frecuencia en los extremos |
+
+::: tip En Resumen
+* **ArrayList** y **LinkedList** implementan `List`: mantienen el orden y permiten duplicados.
+* Se declaran como `List<String>` para cambiar de implementación sin tocar el resto del código.
+* `set` reemplaza y devuelve el valor anterior; `remove(Object)` devuelve `boolean` y `remove(int)` devuelve el elemento eliminado.
+:::
 
 ## Set
 

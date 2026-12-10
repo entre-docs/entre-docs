@@ -65,7 +65,7 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
             ]
         },
         {
-            text: 'Colecciones',
+            text: 'Estructura de datos y Colecciones',
             collapsed: true,
             items: [
                 { text: 'Tipo de colecciones', link: '/java/colecciones/tipo_colecciones' },
