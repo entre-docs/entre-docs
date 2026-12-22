@@ -215,6 +215,7 @@ Estos métodos no están en la interfaz `List`. Si la variable se declara como `
 * **ArrayList** y **LinkedList** implementan `List`: mantienen el orden y permiten duplicados.
 * Se declaran como `List<String>` para cambiar de implementación sin tocar el resto del código.
 * `set` reemplaza y devuelve el valor anterior; `remove(Object)` devuelve `boolean` y `remove(int)` devuelve el elemento eliminado.
+* Para ver la diferencia de tiempos entre ambas, ver [Rendimiento de ArrayList y LinkedList](/java/colecciones/rendimiento_listas).
 :::
 
 ## Set

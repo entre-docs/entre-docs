@@ -69,6 +69,7 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
             collapsed: true,
             items: [
                 { text: 'Tipo de colecciones', link: '/java/colecciones/tipo_colecciones' },
+                { text: 'Rendimiento de ArrayList y LinkedList', link: '/java/colecciones/rendimiento_listas' },
             ]
         }
 
