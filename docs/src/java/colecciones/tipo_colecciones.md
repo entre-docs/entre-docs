@@ -216,6 +216,7 @@ Desde JDK 21 estos métodos también están en la interfaz `List`, por lo que se
 * Se declaran como `List<String>` para cambiar de implementación sin tocar el resto del código.
 * `set` reemplaza y devuelve el valor anterior; `remove(Object)` devuelve `boolean` y `remove(int)` devuelve el elemento eliminado.
 * Para ver la diferencia de tiempos entre ambas, ver [Rendimiento de ArrayList y LinkedList](/java/colecciones/rendimiento_listas).
+* Para eliminar o modificar elementos durante un recorrido, ver [Iterator y ListIterator](/java/colecciones/iteradores).
 :::
 
 ## Set

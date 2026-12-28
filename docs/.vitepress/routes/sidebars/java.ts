@@ -73,6 +73,7 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
                 { text: 'HashSet y LinkedHashSet', link: '/java/colecciones/hashset_linkedhashset' },
                 { text: 'TreeSet y Comparable', link: '/java/colecciones/treeset_comparable' },
                 { text: 'Map: HashMap y TreeMap', link: '/java/colecciones/map_hashmap_treemap' },
+                { text: 'Iterator y ListIterator', link: '/java/colecciones/iteradores' },
                 { text: 'Rendimiento de ArrayList y LinkedList', link: '/java/colecciones/rendimiento_listas' },
             ]
         }
