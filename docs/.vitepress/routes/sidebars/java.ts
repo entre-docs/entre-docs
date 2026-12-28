@@ -44,6 +44,7 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
                 { text: 'Métodos y Accesadores', link: '/java/metodos_y_accesadores' },
                 { text: 'Clases Wrapper', link: '/java/clases_wrapper' },
                 { text: 'Clase String', link: '/java/clase_string' },
+                { text: 'Métodos equals y hashCode', link: '/java/equals_hashcode' },
                 { text: 'Atributo de Instancia vs Atributo static', link: '/java/atributo_instancia_vs_atributo_static' },
                 { text: 'Bloque static', link: '/java/bloque_static' },
                 { text: 'Método Main', link: '/java/metodo_main' },
@@ -69,6 +70,7 @@ export const sidebarJava = (): DefaultTheme.SidebarItem[] => {
             collapsed: true,
             items: [
                 { text: 'Tipo de colecciones', link: '/java/colecciones/tipo_colecciones' },
+                { text: 'HashSet y LinkedHashSet', link: '/java/colecciones/hashset_linkedhashset' },
                 { text: 'Rendimiento de ArrayList y LinkedList', link: '/java/colecciones/rendimiento_listas' },
             ]
         }

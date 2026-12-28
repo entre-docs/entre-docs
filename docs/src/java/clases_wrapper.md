@@ -16,3 +16,7 @@ Son clases que envuelven a los datos primitivos para transformarlos en objetos. 
 | `char` | `Character` |
 | `byte` | `Byte` |
 | `short` | `Short` |
+
+::: tip Idea Clave
+Los objetos Wrapper se comparan con `equals`, no con `==` (ver [Métodos equals y hashCode](/java/equals_hashcode)).
+:::

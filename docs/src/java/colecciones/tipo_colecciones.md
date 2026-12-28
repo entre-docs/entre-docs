@@ -155,7 +155,7 @@ public class Main {
         ciudades.add("Paris");
         ciudades.add("New York");
 
-        // addFirst y addLast no existen en List: se necesita casting
+        // Casting a LinkedList: obligatorio antes de JDK 21, opcional desde JDK 21
         ((LinkedList<String>) ciudades).addFirst("Londres");
         ((LinkedList<String>) ciudades).addLast("Berlin");
 
@@ -195,7 +195,7 @@ false
 * **removeFirst()**: elimina y devuelve el primer elemento.
 * **removeLast()**: elimina y devuelve el último elemento.
 
-Estos métodos no están en la interfaz `List`. Si la variable se declara como `List`, hay que hacer casting a `LinkedList` para usarlos (ver [Casting](/java/polimorfismo#casting-conversion-de-tipo)). Declarar la variable como `LinkedList<String>` evita el casting.
+Desde JDK 21 estos métodos también están en la interfaz `List`, por lo que se pueden llamar sin casting. En JDK 17 o anterior, si la variable se declara como `List`, hay que hacer casting a `LinkedList` (ver [Casting](/java/polimorfismo#casting-conversion-de-tipo)).
 
 ::: warning Cuidado
 `remove(Object)` devuelve `false` si el elemento no está en la lista. En el ejemplo, `set(2, "Madrid")` ya reemplazó `"Paris"`, por lo que `remove("Paris")` no encuentra nada.
@@ -208,7 +208,7 @@ Estos métodos no están en la interfaz `List`. Si la variable se declara como `
 | Estructura interna | Arreglo dinámico | Nodos enlazados |
 | Acceso por índice (`get`) | Rápido | Lento (recorre los nodos) |
 | Insertar/eliminar al inicio o al medio | Lento (desplaza elementos) | Rápido (cambia referencias) |
-| Métodos extra | No | `addFirst`, `addLast`, `removeFirst`, `removeLast` |
+| `addFirst`, `removeFirst` y similares | Desde JDK 21 (lentos al inicio) | Sí (rápidos) |
 | Uso habitual | Leer mucho por posición | Insertar y eliminar con frecuencia en los extremos |
 
 ::: tip En Resumen
@@ -220,7 +220,7 @@ Estos métodos no están en la interfaz `List`. Si la variable se declara como `
 
 ## Set
 
-No puede haber duplicados. Cada elemento debe ser único, por lo que si existe uno duplicado, no se agrega.
+No puede haber duplicados. Cada elemento debe ser único, por lo que si existe uno duplicado, no se agrega. Las más usadas son `HashSet`, sin orden garantizado, y `LinkedHashSet`, que mantiene el orden de inserción (ver [HashSet y LinkedHashSet](/java/colecciones/hashset_linkedhashset)).
 
 ## Queue
 
