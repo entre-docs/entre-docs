@@ -220,7 +220,7 @@ Desde JDK 21 estos métodos también están en la interfaz `List`, por lo que se
 
 ## Set
 
-No puede haber duplicados. Cada elemento debe ser único, por lo que si existe uno duplicado, no se agrega. Las más usadas son `HashSet`, sin orden garantizado, y `LinkedHashSet`, que mantiene el orden de inserción (ver [HashSet y LinkedHashSet](/java/colecciones/hashset_linkedhashset)).
+No puede haber duplicados. Cada elemento debe ser único, por lo que si existe uno duplicado, no se agrega. Las más usadas son `HashSet`, sin orden garantizado, y `LinkedHashSet`, que mantiene el orden de inserción (ver [HashSet y LinkedHashSet](/java/colecciones/hashset_linkedhashset)). `TreeSet` mantiene los elementos ordenados (ver [TreeSet y Comparable](/java/colecciones/treeset_comparable)).
 
 ## Queue
 
@@ -228,4 +228,4 @@ Colección ordenada con extracción por el principio e inserción por el princip
 
 ## Map
 
-Un grupo de pares objeto clave-valor, que no permite duplicados en sus claves. Existen: HashMap, HashTable, LinkedHashMap y TreeMap. 	
+Un grupo de pares objeto clave-valor, que no permite duplicados en sus claves. Existen: HashMap, Hashtable, LinkedHashMap y TreeMap (ver [Map: HashMap y TreeMap](/java/colecciones/map_hashmap_treemap)). 	

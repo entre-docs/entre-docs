@@ -62,7 +62,7 @@ public class Main {
         Set<Integer> hashSet = new HashSet<>(data);
         Set<Integer> linkedHashSet = new LinkedHashSet<>(data);
 
-        System.out.println("HashSet: " + hashSet);             // Sin orden garantizado
+        System.out.println("HashSet: " + hashSet);  // Sin orden garantizado
         System.out.println("LinkedHashSet: " + linkedHashSet); // Orden de inserción
     }
 }
@@ -92,5 +92,6 @@ Un `Set` puede contener `null`. Al recorrerlo, leer un atributo de ese elemento 
 ::: tip En Resumen
 * `Set` no permite duplicados.
 * `LinkedHashSet` se usa cuando el orden importa.
+* Para elementos siempre ordenados, ver [TreeSet y Comparable](/java/colecciones/treeset_comparable).
 * Para colecciones con orden y duplicados, ver [Tipo de colecciones](/java/colecciones/tipo_colecciones).
 :::
