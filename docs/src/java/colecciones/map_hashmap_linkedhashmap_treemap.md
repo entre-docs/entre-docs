@@ -4,6 +4,8 @@ outline: deep
 
 # Map: HashMap y TreeMap
 
+## Map
+
 `Map` es una estructura que guarda pares clave-valor. Permite obtener un valor a partir de su clave, como en un diccionario.
 
 ::: info Conceptos Importantes
@@ -12,7 +14,7 @@ outline: deep
 * **No es una Collection**: `Map` no extiende `Collection`, aunque forma parte del framework de colecciones.
 :::
 
-## Operaciones principales
+### Operaciones principales
 
 ```java
 Map<String, Integer> precios = new HashMap<>();
@@ -29,7 +31,7 @@ System.out.println(precios.remove("Tablet"));         // 1500
 System.out.println(precios.size());                   // 1
 ```
 
-## Recorrer un Map
+### Recorrer un Map
 
 `entrySet` devuelve los pares, `keySet` las claves y `values` los valores.
 
@@ -42,6 +44,56 @@ for (Map.Entry<String, Integer> producto : precios.entrySet()) {
 ::: warning Cuidado
 `get` devuelve `null` si la clave no existe. Guardar ese resultado en un `int` produce `NullPointerException`.
 :::
+
+
+## HashMap
+
+Almacena pares clave-valor sin garantizar un orden específico.
+
+``` java
+Map<Integer, String> personas = new HashMap<>();
+
+personas.put(1, "Ana");
+personas.put(2, "Pedro");
+personas.put(3, "Luis");
+
+System.out.println(personas.get(1));
+// Ana
+```
+
+Si se agrega nuevamente una clave existente, su valor será reemplazado.
+
+
+## LinkedMap
+
+Similar a `HashMap`, pero conserva el orden de inserción de las claves.
+
+``` java
+Map<Integer, String> personas = new LinkedHashMap<>();
+
+personas.put(1, "Ana");
+personas.put(2, "Pedro");
+personas.put(3, "Luis");
+```
+
+Al recorrer el mapa, se mantiene el orden de inserción de los elementos.
+
+
+## TreeMap
+
+Almacena los pares clave-valor ordenando las claves según su orden natural o un Comparator.
+
+``` java
+Map<Integer, String> personas = new TreeMap<>();
+
+personas.put(3, "Luis");
+personas.put(1, "Ana");
+personas.put(2, "Pedro");
+
+System.out.println(personas);
+// {1=Ana, 2=Pedro, 3=Luis}
+```
+
 
 ## Ejemplo de HashMap, LinkedHashMap y TreeMap
 

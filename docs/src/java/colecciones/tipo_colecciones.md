@@ -8,9 +8,17 @@ outline: deep
 
 Elementos en una secuencia particular que mantienen un orden y permite duplicado. Existen: ArrayList, Vector y LinkedList.
 
+La interfaz `List` permite almacenar elementos en una colección ordenada según su posición (índice).
+
+- Permite elementos duplicados
+- Mantiene el orden de inserción
+- Permite acceder a los elementos mediante índices
+- Puede almacenar objetos Wrapper o personalizados
+
+
 ### ArrayList
 
-Son similares a los arreglos, sólo que proporcionan una funcionalidad mejorada, el ajuste de tamaño dinámico, que permite alojar una cantidad mayor o menor de elementos.
+Utiliza un arreglo dinámico para almacenar elementos. Es recomendable cuando se necesita acceder frecuentemente a elementos mediante su índice.
 
 ```java
 import java.util.ArrayList;
@@ -131,9 +139,14 @@ public class Main {
 ```
 
 
-### LinkedList
+## LinkedList
 
 Es una lista donde cada elemento (nodo) guarda una referencia al anterior y al siguiente. Permite insertar y eliminar en los extremos de forma rápida, y además de `List` implementa `Deque`.
+
+Utiliza una estructura de nodos enlazados.
+
+Es útil cuando se necesita realizar inserciones y eliminaciones frecuentes en distintas posiciones de la lista.
+
 
 ```mermaid
 flowchart LR
@@ -219,14 +232,19 @@ Desde JDK 21 estos métodos también están en la interfaz `List`, por lo que se
 * Para eliminar o modificar elementos durante un recorrido, ver [Iterator y ListIterator](/java/colecciones/iteradores).
 :::
 
+
 ## Set
 
-No puede haber duplicados. Cada elemento debe ser único, por lo que si existe uno duplicado, no se agrega. Las más usadas son `HashSet`, sin orden garantizado, y `LinkedHashSet`, que mantiene el orden de inserción (ver [HashSet y LinkedHashSet](/java/colecciones/hashset_linkedhashset)). `TreeSet` mantiene los elementos ordenados (ver [TreeSet y Comparable](/java/colecciones/treeset_comparable)).
+La interfaz `Set` no admite elementos duplicados ni utiliza índices.
 
-## Queue
+Puede almacenar Wrapper o clases personalizadas.
 
-Colección ordenada con extracción por el principio e inserción por el principio (LIFO – Last Input, First Output) o por el final (FIFO – First Input, First Output). Se permiten elementos duplicados.
+Las más usadas son `HashSet`, sin orden garantizado, y `LinkedHashSet`, que mantiene el orden de inserción (ver [HashSet y LinkedHashSet](/java/colecciones/hashset_linkedhashset)). `TreeSet` mantiene los elementos ordenados (ver [TreeSet y Comparable](/java/colecciones/treeset_comparable)).
+
 
 ## Map
 
-Un grupo de pares objeto clave-valor, que no permite duplicados en sus claves. Existen: HashMap, Hashtable, LinkedHashMap y TreeMap (ver [Map: HashMap y TreeMap](/java/colecciones/map_hashmap_treemap)). 	
+Un grupo de pares objeto clave-valor, que no permite duplicados en sus claves.
+
+Existen: HashMap, Hashtable, LinkedHashMap y TreeMap (ver [Map: HashMap y TreeMap](/java/colecciones/map_hashmap_treemap)).
+
