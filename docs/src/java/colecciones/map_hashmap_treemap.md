@@ -82,6 +82,71 @@ LinkedHashMap: {Laptop=1200, Smartphone=1000, Tablet=1500, Mouse=25}
 TreeMap: {Laptop=1200, Mouse=25, Smartphone=1000, Tablet=1500}
 ```
 
+## Objetos propios en un Map
+
+Un objeto propio puede ser el **valor** o la **clave**. Como valor no necesita nada especial. Como clave, la clase debe permitir que el mapa la reconozca:
+
+| Mapa | La clave necesita |
+|---|---|
+| `HashMap` y `LinkedHashMap` | [equals y hashCode](/java/equals_hashcode) |
+| `TreeMap` | [Comparable](/java/colecciones/treeset_comparable#comparable-y-compareto) |
+
+**Ejemplo:** precios de productos, con el producto como clave y ordenados por `id`.
+
+::: code-group
+```java [Producto.java]
+public class Producto implements Comparable<Producto> {
+
+    private int id;
+    private String nombre;
+
+    public Producto(int id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
+    }
+
+    // TreeMap ordena y busca las claves con este método
+    @Override
+    public int compareTo(Producto otro) {
+        return Integer.compare(this.id, otro.id);
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + id + ")";
+    }
+}
+```
+```java [Main.java]
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<Producto, Double> precios = new TreeMap<>();
+
+        precios.put(new Producto(193, "Tablet"), 1500.0);
+        precios.put(new Producto(191, "Laptop"), 1000.0);
+        System.out.println(precios);
+
+        // Otro objeto con el mismo id es la misma clave: se reemplaza el valor
+        precios.put(new Producto(193, "Tablet"), 5000.0);
+
+        System.out.println(precios.get(new Producto(193, "Tablet")));
+        System.out.println(precios);
+    }
+}
+```
+:::
+
+**Salida esperada:**
+
+```log
+{Laptop (191)=1000.0, Tablet (193)=1500.0}
+5000.0
+{Laptop (191)=1000.0, Tablet (193)=5000.0}
+```
+
 ## Diferencias principales
 
 | | HashMap | LinkedHashMap | TreeMap |
